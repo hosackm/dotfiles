@@ -1,0 +1,34 @@
+# mise manages toolchains on every platform; install it first
+# (curl https://mise.run | sh) so this works on macOS and Linux alike.
+eval "$($HOME/.local/bin/mise activate zsh)"
+
+eval "$(zoxide init --cmd cd zsh)"
+
+export BAT_THEME="Catppuccin Mocha"
+
+# Preview file content using bat (https://github.com/sharkdp/bat)
+export FZF_DEFAULT_OPTS="--style full"
+export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}'"
+
+# CTRL-Y to copy the command into clipboard using the platform clipboard tool
+clip_cmd="pbcopy"
+{{ if ne .chezmoi.os "darwin" }}
+command -v wl-copy >/dev/null && clip_cmd="wl-copy"
+command -v xclip >/dev/null && clip_cmd="xclip -selection clipboard"
+{{ end }}
+export FZF_CTRL_R_OPTS="
+  --bind 'ctrl-y:execute-silent(echo -n {2..} | $clip_cmd)+abort'
+  --color header:italic
+  --header 'Press CTRL-Y to copy command into clipboard'"
+
+export EDITOR=nvim
+export GOPATH=$HOME/code/go
+export PATH=$PATH:$GOPATH/bin
+
+{{ if eq .chezmoi.os "darwin" }}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+export PATH=/opt/homebrew/opt/sqlite/bin:$PATH
+export PATH=$PATH:/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin
+export PATH=$PATH:/Library/Developer/CommandLineTools/Library/PrivateFrameworks/LLDB.framework/Versions/A/Resources
+export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
+{{ end }}

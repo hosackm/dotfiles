@@ -1,0 +1,23 @@
+#Increase history size
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE=~/.zsh_history
+
+# Share history across sessions
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_REDUCE_BLANKS
+setopt HIST_IGNORE_DUPS
+setopt HIST_FIND_NO_DUPS
+
+source "$HOME/.config/shell/global-aliases.sh"
+
+source <(fzf --zsh)
+eval "$(starship init zsh)"
+
+# enable emacs mode so (ctrl+a, a) moves to head of line
+bindkey -e
+
+autoload -Uz compinit && compinit
+
+eval "$(direnv hook zsh)"
