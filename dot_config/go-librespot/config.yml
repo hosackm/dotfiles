@@ -1,0 +1,37 @@
+# Spotify Connect device identity
+device_name: "Matt's Music"
+device_type: computer
+
+# Native macOS audio
+audio_backend: audio-toolbox
+
+# Spotify account authentication
+credentials:
+  type: device_auth
+
+# Keep the device discoverable through Spotify Connect
+zeroconf_enabled: true
+zeroconf_backend: builtin
+
+# Local HTTP API
+server:
+  enabled: true
+  address: localhost
+  port: 3678
+
+# macOS Now Playing integration
+mpris_enabled: true
+
+# Audio quality
+bitrate: 320
+
+# Logging
+log_level: info
+
+search:
+  enabled: true
+
+metadata:
+  enabled: true
+  context_sweep: true
+  max_tracks: 800
